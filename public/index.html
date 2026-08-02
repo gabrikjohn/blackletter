@@ -267,9 +267,12 @@
     transition:border-color .12s,background .12s,transform .1s,box-shadow .12s;display:flex;gap:12px;align-items:flex-start}
   .choice:hover:not(.locked){border-color:var(--ox);transform:translateY(-1px);box-shadow:var(--sh-md)}
   .choice .mark{font-family:var(--mono);color:var(--ox);font-weight:500;flex-shrink:0}
-  .choice.correct{background:rgba(14,88,54,.10);border-color:var(--emerald-deep)}
+  /* Tints must LAYER over the opaque parchment, not replace it: a bare
+     rgba() here composites against the dark page instead, leaving the dark
+     --ink text unreadable on every answered row. */
+  .choice.correct{background:linear-gradient(rgba(14,88,54,.14),rgba(14,88,54,.14)),var(--surface);border-color:var(--emerald-deep)}
   .choice.correct .mark{color:var(--emerald-deep)}
-  .choice.wrong{background:rgba(192,26,48,.09);border-color:var(--ox)}
+  .choice.wrong{background:linear-gradient(rgba(192,26,48,.13),rgba(192,26,48,.13)),var(--surface);border-color:var(--ox)}
   .choice.locked{cursor:default}
   .typebox{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
   .typebox input{font-family:var(--mono);font-size:17px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;
@@ -280,6 +283,45 @@
   .verdict{text-align:center;margin-top:18px;min-height:26px;font-family:var(--serif);font-style:italic;font-size:18px}
   .verdict.right{color:var(--emerald)} .verdict.wrong{color:var(--ox-bright)}
   .verdict .root-hint{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--fg-soft);display:block;margin-top:5px}
+
+  /* ---- casebook (doctrine layer) ---- */
+  .choice.picked{background:linear-gradient(rgba(58,92,194,.14),rgba(58,92,194,.14)),var(--surface);border-color:var(--sapphire)}
+  .choice.picked .mark{color:var(--sapphire)}
+  .choice .mark.box{font-size:13px;line-height:1.5}
+  .cb-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--sh-sm);padding:16px 18px;margin-bottom:10px;text-align:left}
+  .cb-card h4{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;margin-bottom:2px}
+  .cb-area{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ox);margin-bottom:9px}
+  .cb-els{list-style:none;counter-reset:el}
+  .cb-els li{counter-increment:el;position:relative;padding:6px 0 6px 30px;font-family:var(--serif);font-size:15.5px;line-height:1.45;
+    border-top:1px solid rgba(20,20,20,.07)}
+  .cb-els li:first-child{border-top:0}
+  .cb-els li::before{content:counter(el);position:absolute;left:0;top:6px;font-family:var(--mono);font-size:11px;
+    color:var(--gild);border:1px solid var(--line);border-radius:5px;width:20px;height:20px;
+    display:flex;align-items:center;justify-content:center}
+  .cb-note{font-family:var(--serif);font-size:14px;line-height:1.5;color:var(--ink-soft);margin-top:10px;
+    border-top:1px solid rgba(20,20,20,.09);padding-top:9px}
+  .cb-note b{color:var(--ink);font-weight:600}
+  .cb-split{font-family:var(--serif);font-size:13.5px;font-style:italic;color:var(--ox);margin-top:7px;line-height:1.5}
+  .cb-case{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-soft);margin-top:10px}
+  .cb-why{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--fg-soft);
+    max-width:46ch;margin:10px auto 0;line-height:1.5}
+  .cb-modes{display:flex;flex-direction:column;gap:9px;margin:4px 0 18px}
+  .cb-facts{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--gild);
+    border-radius:var(--radius-sm);padding:14px 16px;font-family:var(--serif);font-size:16px;line-height:1.5;text-align:left}
+  .cb-side{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ox-bright);margin:16px 0 7px}
+  .cb-side.con{color:var(--sapphire)}
+  .cb-pt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:7px;cursor:pointer;
+    font-family:var(--serif);font-size:15px;line-height:1.45;box-shadow:var(--sh-sm)}
+  .cb-pt .tick{font-family:var(--mono);font-size:13px;color:var(--ink-soft);flex:none}
+  .cb-pt.got{background:linear-gradient(rgba(14,88,54,.14),rgba(14,88,54,.14)),var(--surface);border-color:var(--emerald-deep)}
+  .cb-pt.got .tick{color:var(--emerald-deep)}
+  .cb-scratch{width:100%;min-height:120px;font-family:var(--ui);font-size:15px;line-height:1.5;padding:13px 15px;
+    border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm);resize:vertical}
+  .cb-disc{font-family:var(--ui);font-size:11.5px;line-height:1.5;color:var(--fg-soft);
+    text-align:center;max-width:44ch;margin:18px auto 0}
 
   /* ---- seal / graduation ---- */
   .seal-wrap{text-align:center;padding:22px 0}
@@ -444,6 +486,7 @@
 
 <script src="depth.js"></script>
 <script src="drill.js"></script>
+<script src="doctrines.js"></script>
 <script src="pronunciations.js"></script>
 <script src="ipa.js"></script>
 <script src="gates.js"></script>
@@ -465,7 +508,7 @@ const INTERVALS = [2*DAY, 5*DAY, 12*DAY, 30*DAY]; // Leitner boxes 0..3
 
 function load(){ try{ let raw = localStorage.getItem(KEY);
   if(!raw){ const bak=localStorage.getItem(KEY+'_bak'); if(bak){ const o=deserialize(bak); if(o) raw=JSON.stringify(o); } }
-  const p = JSON.parse(raw) || {}; p.gates=p.gates||{}; p.bar=p.bar||{passed:false,lockedUntil:0}; p.review=p.review||{}; p.prompted=p.prompted||{}; p.seenInfer=p.seenInfer||{}; p.seenPair=p.seenPair||{}; p.predict=p.predict!==false; p.ledger=p.ledger||{}; p.mark=p.mark||null; p.drill=p.drill||{theta:0,n:0,seen:{}}; p.drill.seen=p.drill.seen||{}; p.drill.roots=p.drill.roots||{}; return p; }catch(e){ return {gates:{},bar:{passed:false,lockedUntil:0},review:{},prompted:{},seenInfer:{},seenPair:{},predict:true,ledger:{},mark:null,drill:{theta:0,n:0,seen:{}}}; } }
+  const p = JSON.parse(raw) || {}; p.gates=p.gates||{}; p.bar=p.bar||{passed:false,lockedUntil:0}; p.review=p.review||{}; p.prompted=p.prompted||{}; p.seenInfer=p.seenInfer||{}; p.seenPair=p.seenPair||{}; p.predict=p.predict!==false; p.ledger=p.ledger||{}; p.mark=p.mark||null; p.drill=p.drill||{theta:0,n:0,seen:{}}; p.drill.seen=p.drill.seen||{}; p.drill.roots=p.drill.roots||{}; p.case=p.case||{review:{},reps:0}; p.case.review=p.case.review||{}; return p; }catch(e){ return {gates:{},bar:{passed:false,lockedUntil:0},review:{},prompted:{},seenInfer:{},seenPair:{},predict:true,ledger:{},mark:null,drill:{theta:0,n:0,seen:{}},case:{review:{},reps:0}}; } }
 function stageBar(frac){ const pct=Math.round(Math.min(1,Math.max(0,frac))*100); return `<div class="sbar"><div class="sfill" style="width:${pct}%"></div></div>`; }
 // gated inference sampling: eligible only once the roots are ESTABLISHED, fresh-first.
 // f.req is the index of the gate that teaches the enabling root(s); we require that
@@ -738,9 +781,17 @@ function home(){
       ${drillStat(due)}
     </div></section>`;
 
+  // The casebook is a parallel track, not a reward — it does not wait on the gates.
+  const cbDue = DOX.length ? dDueList().length : 0;
+  const cbMet = Object.keys(P.case.review).length;
+  const cbCard = DOX.length ? `<button class="lvl-card" style="border-left-color:var(--sapphire)" id="cb-btn">
+      <div class="lvl-num" style="color:var(--sapphire);background:rgba(58,92,194,.10)">§</div>
+      <div class="lvl-body"><h3>The Casebook · ${esc(CB.course)}</h3><p>${esc(CB.blurb)}</p></div>
+      <span class="lvl-seal"${cbDue?' style="color:var(--ox)"':''}>${cbDue?cbDue+' due':(cbMet?cbMet+' / '+DOX.length+' met':'Open')}</span></button>` : '';
+
   app.innerHTML = `${dashHtml}<section class="index">
     <div class="index-head"><span>The Gates</span><span>${sealedCt} / ${LEVELS.length} sealed</span></div>
-    ${docket}${forgeCard()}${cards}
+    ${docket}${cbCard}${forgeCard()}${cards}
     <button class="restore-link" id="settings-link">⚙ Settings &amp; subscription</button>
     </section>`;
 
@@ -751,6 +802,7 @@ function home(){
       if(_sealedOpen) sl.removeAttribute('hidden'); else sl.setAttribute('hidden','');
       stg.classList.toggle('open',_sealedOpen); stg.setAttribute('aria-expanded',_sealedOpen); }; }
   const db=document.getElementById('docket-btn'); if(db && !db.disabled) db.onclick=startReview;
+  const cbb=document.getElementById('cb-btn'); if(cbb) cbb.onclick=casebook;
   const bb=document.getElementById('bar-btn'); if(bb && !bb.disabled) bb.onclick=startBar;
   document.getElementById('settings-link').onclick=settings;
   const lx=document.getElementById('lex-stat'); if(lx && lexCount) lx.onclick=()=>lexicon('');
@@ -1321,7 +1373,7 @@ function barDone(){
 /* ================= SAVE / RESTORE ================= */
 function serialize(){
   // compact, self-describing; base64 so it survives copy/paste cleanly
-  const payload = {v:2, gates:P.gates, bar:P.bar, review:P.review, prompted:P.prompted, seenInfer:P.seenInfer, predict:P.predict, ledger:P.ledger, drill:P.drill};
+  const payload = {v:3, gates:P.gates, bar:P.bar, review:P.review, prompted:P.prompted, seenInfer:P.seenInfer, predict:P.predict, ledger:P.ledger, drill:P.drill, case:P.case};
   try{ return btoa(unescape(encodeURIComponent(JSON.stringify(payload)))); }
   catch(e){ return JSON.stringify(payload); }
 }
@@ -1384,6 +1436,7 @@ function restoreModal(){
     if(!obj){ msg.className='msg bad'; msg.textContent='That code could not be read.'; return; }
     P.gates=obj.gates||{}; P.bar=obj.bar||{passed:false,lockedUntil:0};
     P.review=obj.review||{}; P.prompted=obj.prompted||{}; P.seenInfer=obj.seenInfer||{}; P.predict=obj.predict!==false; P.ledger=obj.ledger||{}; P.drill=obj.drill||{theta:0,n:0,seen:{}}; P.drill.seen=P.drill.seen||{}; P.drill.roots=P.drill.roots||{};
+    P.case=obj.case||{review:{},reps:0}; P.case.review=P.case.review||{};   // v2 codes carry no casebook — restore empty
     save(); closeModal(); home();
   };
 }
@@ -2013,6 +2066,337 @@ function settings(){
   document.getElementById('s-privacy').onclick=()=>openURL(LEGAL.privacy);
   document.getElementById('s-support').onclick=()=>openURL(LEGAL.support);
   document.getElementById('s-predict').onclick=()=>{ P.predict=!P.predict; save(); settings(); };
+}
+
+/* ================= CASEBOOK — the doctrine layer =================
+   Same engine, different atom. The gates schedule WORDS; the casebook
+   schedules RULES. Retrieval depth escalates with the Leitner box exactly as
+   it does on the Review Docket:
+     box 0  SPOT   — read facts, name the doctrine        (issue-spotting)
+     box 1  ELEM   — pick the real elements out of a mixed list
+     box 2  ELEMT  — produce the elements cold, self-scored against the rule
+     box 3  APPLY  — argue one contested element both ways, scored on a rubric
+   Boxes 2 and 3 are self-scored: there is no grader here, and pretending
+   otherwise would be worse than asking the student to mark honestly. Scoring
+   your own answer against an explicit rubric is itself the exercise — it is
+   how you learn what earns points. */
+const DOX = window.DOCTRINES || [];
+const CB  = window.CASEBOOK || {course:'Casebook',blurb:'',disclaimer:''};
+const CB_MODES = ['SPOT','ELEM','ELEMT','APPLY'];
+
+function dox(id){ return DOX.find(d=>d.id===id); }
+function dRec(id){ if(!P.case.review[id]) P.case.review[id]={box:0,due:Date.now()}; return P.case.review[id]; }
+function dSeen(id){ return !!P.case.review[id]; }
+function dDueList(){ const now=Date.now(); return DOX.filter(d=>P.case.review[d.id] && P.case.review[d.id].due<=now); }
+function dMastered(){ return DOX.filter(d=>P.case.review[d.id] && P.case.review[d.id].box>=CB_MODES.length-1).length; }
+function dMode(id){ const d=dox(id), r=dRec(id);
+  let m=CB_MODES[Math.min(r.box,CB_MODES.length-1)];
+  if(m==='APPLY' && !d.apply) m='ELEMT';       // no rubric authored — hold at production
+  return m; }
+/* A hit promotes only when the mode drilled was at least as deep as the box the
+   doctrine already sits in — otherwise picking "Spot the issue" from the menu
+   would walk a doctrine up to application depth on recognition alone. A miss
+   always resets, whatever the depth. */
+function dGrade(id, ok, mode){ const r=dRec(id);
+  if(ok){ if(CB_MODES.indexOf(mode) >= r.box) r.box=Math.min(r.box+1, INTERVALS.length-1);
+          r.due=Date.now()+INTERVALS[r.box]; }
+  else  { r.box=0; r.due=Date.now()+INTERVALS[0]; }
+  P.case.reps=(P.case.reps||0)+1; save(); }
+
+/* pick n doctrines: due first, then never-seen, then anything — no repeats in a sitting */
+function dPick(n, pool){
+  const src = pool || DOX;
+  const due   = shuffle(src.filter(d=>dSeen(d.id) && P.case.review[d.id].due<=Date.now()));
+  const fresh = shuffle(src.filter(d=>!dSeen(d.id)));
+  const rest  = shuffle(src.filter(d=>dSeen(d.id) && P.case.review[d.id].due>Date.now()));
+  return [...due,...fresh,...rest].slice(0,n);
+}
+/* wrong answers for issue-spotting: the doctrines it is actually confused with, then area siblings */
+function dFoils(d,n){
+  const seen=new Set([d.id]); const out=[];
+  const take=list=>list.forEach(x=>{ if(out.length<n && x && !seen.has(x.id)){ seen.add(x.id); out.push(x); } });
+  take(shuffle(d.contrast.map(dox).filter(Boolean)));
+  take(shuffle(DOX.filter(x=>x.area===d.area)));
+  take(shuffle(DOX));
+  return out.slice(0,n);
+}
+/* A snippet marked neg shows facts where the doctrine does NOT apply. Those are
+   worth teaching — the boundary is where exam points live — but they must never
+   be served as spotting items, where the question is what the facts DO raise. */
+function posSnippets(d){ return d.snippets.filter(s=>!s.neg); }
+function negSnippets(d){ return d.snippets.filter(s=>s.neg); }
+function elementsHtml(d){ return `<ul class="cb-els">${d.elements.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`; }
+function doctrineCardHtml(d,{full}={}){
+  const splits=(d.splits||[]).map(s=>`<div class="cb-split"><b>${esc(s.view)}:</b> ${esc(s.rule)}</div>`).join('');
+  const neg=negSnippets(d);
+  return `<div class="cb-card">
+    <div class="cb-area">${esc(d.area)}</div>
+    <h4>${esc(d.name)}</h4>
+    ${elementsHtml(d)}
+    <div class="cb-note"><b>Effect.</b> ${esc(d.effect)}</div>
+    ${full&&d.triggers?`<div class="cb-note"><b>Raised by.</b> ${d.triggers.map(esc).join(' · ')}</div>`:''}
+    ${full&&neg.length?`<div class="cb-note"><b>Where it fails.</b> ${neg.map(s=>esc(s.s)+' <i>'+esc(s.why)+'</i>').join('<br>')}</div>`:''}
+    ${splits?`<div class="cb-note" style="border:0;padding-top:2px">${splits}</div>`:''}
+    ${d.leadingCase?`<div class="cb-case">${esc(d.leadingCase)}</div>`:''}
+  </div>`;
+}
+
+/* ---- casebook home ---- */
+let _cbArea=null;
+function casebook(){
+  stopClock(); S=null; P=load();
+  const due=dDueList().length, met=Object.keys(P.case.review).length, mast=dMastered();
+  const areas=[...new Set(DOX.map(d=>d.area))];
+  const areaHtml = areas.map(a=>{
+    const ds=DOX.filter(d=>d.area===a), open=_cbArea===a;
+    const done=ds.filter(d=>dSeen(d.id)).length;
+    return `<button class="lvl-card" data-area="${esc(a)}">
+      <div class="lvl-num" style="font-size:13px">${ds.length}</div>
+      <div class="lvl-body"><h3 style="font-size:16px">${esc(a)}</h3></div>
+      <span class="lvl-seal${done===ds.length?' done':''}">${done} / ${ds.length} met</span></button>
+      ${open?`<div class="sealed-list">${ds.map(d=>doctrineCardHtml(d,{full:true})).join('')}</div>`:''}`;
+  }).join('');
+
+  app.innerHTML=`<section class="panel">
+    <button class="back" id="cb-home">← The Gates</button>
+    <div class="stage-label">Casebook</div>
+    <div class="stage-title">${esc(CB.course)}</div>
+    <p class="theme">${esc(CB.blurb)}</p>
+    <div class="stats" style="margin-bottom:18px">
+      <div class="stat"><div class="stat-n">${met}</div><div class="stat-l">Doctrines met</div></div>
+      <div class="stat"><div class="stat-n">${due}</div><div class="stat-l">Due now</div></div>
+      <div class="stat"><div class="stat-n">${mast}</div><div class="stat-l">At application</div></div>
+    </div>
+    <div class="cb-modes">
+      ${due?`<button class="lvl-card" style="border-left-color:var(--ox-bright)" id="cb-docket">
+        <div class="lvl-num" style="color:var(--ox)">⚖</div>
+        <div class="lvl-body"><h3 style="font-size:16px">The Docket</h3><p>Due doctrines, at whatever depth you have reached on each</p></div>
+        <span class="lvl-seal" style="color:var(--ox)">${due} due</span></button>`:''}
+      <button class="lvl-card" id="cb-spot">
+        <div class="lvl-num">◈</div>
+        <div class="lvl-body"><h3 style="font-size:16px">Spot the issue</h3><p>Read the facts, name the doctrine they raise</p></div>
+        <span class="lvl-seal">12 items</span></button>
+      <button class="lvl-card" id="cb-elem">
+        <div class="lvl-num">☰</div>
+        <div class="lvl-body"><h3 style="font-size:16px">Elements</h3><p>The pieces the grader awards points for, one doctrine at a time</p></div>
+        <span class="lvl-seal">10 items</span></button>
+      <button class="lvl-card" id="cb-apply" ${DOX.some(d=>d.apply)?'':'disabled'}>
+        <div class="lvl-num" style="color:var(--gild)">§</div>
+        <div class="lvl-body"><h3 style="font-size:16px">Application</h3><p>Argue one contested element both ways, then score yourself against the rubric</p></div>
+        <span class="lvl-seal" style="color:var(--gild)">${DOX.filter(d=>d.apply).length} drills</span></button>
+    </div>
+    <div class="index-head"><span>The doctrines</span><span>${DOX.length}</span></div>
+    ${areaHtml}
+    <p class="cb-disc">${esc(CB.disclaimer)}</p>
+  </section>`;
+
+  document.getElementById('cb-home').onclick=home;
+  document.getElementById('cb-spot').onclick=()=>startSpot(12);
+  document.getElementById('cb-elem').onclick=()=>startElem(10);
+  const ap=document.getElementById('cb-apply'); if(ap && !ap.disabled) ap.onclick=()=>startApply();
+  const dk=document.getElementById('cb-docket'); if(dk) dk.onclick=startCaseDocket;
+  document.querySelectorAll('[data-area]').forEach(b=>{ b.onclick=()=>{ _cbArea = _cbArea===b.dataset.area?null:b.dataset.area; casebook(); }; });
+}
+
+/* ---- session scaffolding shared by the casebook modes ---- */
+function cbMeta(){ return `<div class="queue-meta"><span>${S.done} of ${S.total}</span><span class="debt">${S.miss?S.miss+' to revisit':''}</span></div>`; }
+function cbNext(){ if(!S.queue.length) return cbDone(); const it=S.queue[0];
+  it.mode = it.mode || dMode(it.id);
+  if(it.mode==='SPOT')  return spotItem(it);
+  if(it.mode==='ELEM')  return elemItem(it);
+  if(it.mode==='ELEMT') return elemTypeItem(it);
+  return applyItem(it); }
+function cbAdvance(id, ok){
+  const it=S.queue[0];
+  dGrade(id, ok, it.mode);
+  S.queue.shift(); S.done++;
+  // a missed doctrine comes back this sitting at recognition depth, and the
+  // sitting grows by that one — the docket is not shorter for having failed it
+  if(!ok){ S.miss++; if(S.requeue){ S.queue.push({id, mode:'ELEM'}); S.total++; } }
+  cbNext();
+}
+function cbDone(){
+  const pct = S.total? Math.round(100*S.right/S.total):0;
+  sealScreen({seal:'§', title: S.label, score: S.right+' of '+S.total+' · '+pct+'%',
+    note: S.total&&S.right===S.total ? 'Clean sitting. Each of these climbs to the next depth and returns on the calendar.'
+        : 'Missed doctrines drop to two days and come back at recognition depth. That is the point of the docket.',
+    actions:'<button class="btn" id="cb-back">Back to the casebook</button>'});
+  document.getElementById('cb-back').onclick=casebook;
+}
+
+/* ---- MODE: spot the issue (facts → doctrine) ---- */
+function startSpot(n){
+  stopClock();
+  const picks=dPick(n);
+  S={kind:'CB', label:'Issue-spotting', queue:picks.map(d=>({id:d.id,mode:'SPOT'})), total:picks.length, done:0, right:0, miss:0, requeue:false};
+  cbNext();
+}
+function spotItem(it){
+  const d=dox(it.id);
+  const snip = shuffle(posSnippets(d))[0];
+  const opts = shuffle([{d,ok:true}, ...dFoils(d,3).map(x=>({d:x,ok:false}))]);
+  const L=['A','B','C','D'];
+  app.innerHTML=`<section class="panel">
+    <button class="back" id="q">← Leave</button>
+    <div class="stage-label">${esc(CB.course)} · Spot the issue</div>
+    ${cbMeta()}
+    <div class="prompt"><div class="q-ask">What does this raise?</div>
+      <div class="cb-facts">${esc(snip.s)}</div></div>
+    <div class="choices">${opts.map((o,i)=>`<button class="choice" data-ok="${o.ok}"><span class="mark">${L[i]}</span><span>${esc(o.d.name)}</span></button>`).join('')}</div>
+    <div class="verdict" id="v"></div><div class="actions" id="a"></div></section>`;
+  document.getElementById('q').onclick=casebook;
+  document.querySelectorAll('.choice').forEach(b=>{
+    b.onclick=()=>{
+      const ok=b.dataset.ok==='true';
+      document.querySelectorAll('.choice').forEach(x=>{ x.classList.add('locked');
+        if(x.dataset.ok==='true') x.classList.add('correct'); });
+      if(!ok) b.classList.add('wrong');
+      if(ok) S.right++;
+      const v=document.getElementById('v');
+      v.className='verdict '+(ok?'right':'wrong');
+      v.innerHTML=(ok?'Yes — ':'No — it is ')+esc(d.name)+`.<div class="cb-why">${esc(snip.why)}</div>`;
+      document.getElementById('a').innerHTML=doctrineCardHtml(d)+`<button class="btn" id="n">Continue →</button>`;
+      document.getElementById('n').onclick=()=>cbAdvance(it.id, ok);
+      document.getElementById('n').focus();
+    };
+  });
+}
+
+/* ---- MODE: elements, recognition (pick the real ones out of a mixed list) ---- */
+function startElem(n){
+  stopClock();
+  const picks=dPick(n);
+  S={kind:'CB', label:'Elements', queue:picks.map(d=>({id:d.id,mode:'ELEM'})), total:picks.length, done:0, right:0, miss:0, requeue:false};
+  cbNext();
+}
+function elemItem(it){
+  const d=dox(it.id);
+  const foilSrc = shuffle([...d.contrast.map(dox).filter(Boolean), ...DOX.filter(x=>x.area===d.area&&x.id!==d.id)]);
+  const foils=[]; const own=new Set(d.elements);
+  foilSrc.forEach(x=>x.elements.forEach(e=>{ if(foils.length<3 && !own.has(e) && !foils.includes(e)) foils.push(e); }));
+  const rows=shuffle([...d.elements.map(e=>({e,ok:true})), ...foils.map(e=>({e,ok:false}))]);
+  const picked=new Set();
+  app.innerHTML=`<section class="panel">
+    <button class="back" id="q">← Leave</button>
+    <div class="stage-label">${esc(CB.course)} · Elements</div>
+    ${cbMeta()}
+    <div class="prompt"><div class="q-ask">Select every element of</div><div class="q-word">${esc(d.name)}</div>
+      <div class="cb-why">${d.elements.length} of these ${rows.length} belong to it.</div></div>
+    <div class="choices" id="rows">${rows.map((r,i)=>`<button class="choice" data-i="${i}"><span class="mark box">☐</span><span>${esc(r.e)}</span></button>`).join('')}</div>
+    <div class="typebox"><button class="btn" id="sub">Submit</button></div>
+    <div class="verdict" id="v"></div><div class="actions" id="a"></div></section>`;
+  document.getElementById('q').onclick=casebook;
+  document.querySelectorAll('#rows .choice').forEach(b=>{
+    b.onclick=()=>{ const i=+b.dataset.i;
+      if(picked.has(i)){ picked.delete(i); b.classList.remove('picked'); b.querySelector('.mark').textContent='☐'; }
+      else { picked.add(i); b.classList.add('picked'); b.querySelector('.mark').textContent='☑'; } };
+  });
+  document.getElementById('sub').onclick=()=>{
+    const ok = rows.every((r,i)=>r.ok===picked.has(i));
+    if(ok) S.right++;
+    document.querySelectorAll('#rows .choice').forEach(b=>{ const i=+b.dataset.i;
+      b.classList.add('locked'); b.classList.remove('picked');
+      if(rows[i].ok) b.classList.add('correct'); else if(picked.has(i)) b.classList.add('wrong'); });
+    document.getElementById('sub').disabled=true;
+    const v=document.getElementById('v');
+    v.className='verdict '+(ok?'right':'wrong');
+    v.textContent = ok?'All of them, and nothing else.':'Not quite — the elements are marked in green.';
+    document.getElementById('a').innerHTML=doctrineCardHtml(d)+`<button class="btn" id="n">Continue →</button>`;
+    document.getElementById('n').onclick=()=>cbAdvance(it.id, ok);
+    document.getElementById('n').focus();
+  };
+}
+
+/* ---- MODE: elements, production (cold recall, self-scored) ---- */
+function elemTypeItem(it){
+  const d=dox(it.id);
+  app.innerHTML=`<section class="panel">
+    <button class="back" id="q">← Leave</button>
+    <div class="stage-label">${esc(CB.course)} · Elements, cold</div>
+    ${cbMeta()}
+    <div class="prompt"><div class="q-ask">Write out every element of</div><div class="q-word">${esc(d.name)}</div>
+      <div class="cb-why">${d.elements.length} elements. Write them before you reveal — the writing is the exercise.</div></div>
+    <textarea class="cb-scratch" id="sc" placeholder="1. …"></textarea>
+    <div class="typebox"><button class="btn" id="rev">Reveal the rule</button></div>
+    <div class="actions" id="a"></div></section>`;
+  document.getElementById('q').onclick=casebook;
+  document.getElementById('sc').focus();
+  document.getElementById('rev').onclick=()=>{
+    const got=new Set();
+    document.getElementById('rev').disabled=true;
+    document.getElementById('a').innerHTML=`
+      <div class="cb-side">Tick each element you actually wrote</div>
+      ${d.elements.map((e,i)=>`<button class="cb-pt" data-i="${i}"><span class="tick">☐</span><span>${esc(e)}</span></button>`).join('')}
+      <div class="cb-note" style="text-align:left">${esc(d.effect)}</div>
+      <div class="typebox"><button class="btn" id="n">Score and continue →</button></div>`;
+    document.querySelectorAll('.cb-pt').forEach(b=>{
+      b.onclick=()=>{ const i=+b.dataset.i;
+        if(got.has(i)){ got.delete(i); b.classList.remove('got'); b.querySelector('.tick').textContent='☐'; }
+        else { got.add(i); b.classList.add('got'); b.querySelector('.tick').textContent='☑'; } };
+    });
+    document.getElementById('n').onclick=()=>{
+      const ok = got.size===d.elements.length;   // production passes only on a complete rule
+      if(ok) S.right++;
+      cbAdvance(it.id, ok);
+    };
+  };
+}
+
+/* ---- MODE: application (both sides, rubric-scored) ---- */
+function startApply(){
+  stopClock();
+  const picks=dPick(6, DOX.filter(d=>d.apply));
+  S={kind:'CB', label:'Application', queue:picks.map(d=>({id:d.id,mode:'APPLY'})), total:picks.length, done:0, right:0, miss:0, requeue:false};
+  cbNext();
+}
+function applyItem(it){
+  const d=dox(it.id), a=d.apply;
+  app.innerHTML=`<section class="panel">
+    <button class="back" id="q">← Leave</button>
+    <div class="stage-label">${esc(CB.course)} · Application</div>
+    ${cbMeta()}
+    <div class="prompt"><div class="q-ask">${esc(d.name)} — contested element</div>
+      <div class="q-def">“${esc(a.element)}”</div></div>
+    <div class="cb-facts">${esc(a.facts)}</div>
+    <div class="cb-why">Argue it both ways on these facts. Every point you make for one side, answer for the other.</div>
+    <textarea class="cb-scratch" id="sc" placeholder="Plaintiff will argue…&#10;&#10;Defendant will respond…"></textarea>
+    <div class="typebox"><button class="btn" id="rev">Reveal the rubric</button></div>
+    <div class="actions" id="a"></div></section>`;
+  document.getElementById('q').onclick=casebook;
+  document.getElementById('sc').focus();
+  document.getElementById('rev').onclick=()=>{
+    const all=[...a.pro.map(t=>({t,side:'pro'})), ...a.con.map(t=>({t,side:'con'}))];
+    const got=new Set();
+    document.getElementById('rev').disabled=true;
+    document.getElementById('a').innerHTML=`
+      <div class="cb-side">Satisfied — tick each point you made</div>
+      ${a.pro.map((t,i)=>`<button class="cb-pt" data-i="${i}"><span class="tick">☐</span><span>${esc(t)}</span></button>`).join('')}
+      <div class="cb-side con">Not satisfied — tick each point you made</div>
+      ${a.con.map((t,i)=>`<button class="cb-pt" data-i="${i+a.pro.length}"><span class="tick">☐</span><span>${esc(t)}</span></button>`).join('')}
+      <div class="cb-note" style="text-align:left"><b>Half the rubric, argued both ways, is a pass.</b> Points you never considered are the ones to reread.</div>
+      <div class="typebox"><button class="btn" id="n">Score and continue →</button></div>`;
+    document.querySelectorAll('.cb-pt').forEach(b=>{
+      b.onclick=()=>{ const i=+b.dataset.i;
+        if(got.has(i)){ got.delete(i); b.classList.remove('got'); b.querySelector('.tick').textContent='☐'; }
+        else { got.add(i); b.classList.add('got'); b.querySelector('.tick').textContent='☑'; } };
+    });
+    document.getElementById('n').onclick=()=>{
+      const hitPro=[...got].some(i=>i<a.pro.length), hitCon=[...got].some(i=>i>=a.pro.length);
+      const ok = got.size>=Math.ceil(all.length/2) && hitPro && hitCon;   // both sides required
+      if(ok) S.right++;
+      cbAdvance(it.id, ok);
+    };
+  };
+}
+
+/* ---- the casebook docket: due doctrines, each at its own depth ---- */
+function startCaseDocket(){
+  stopClock();
+  const due=shuffle(dDueList());
+  if(!due.length) return casebook();
+  S={kind:'CB', label:'Docket cleared', queue:due.map(d=>({id:d.id})), total:due.length, done:0, right:0, miss:0, requeue:true};
+  S.total=due.length;
+  cbNext();
 }
 
 /* ================= BOOT ================= */

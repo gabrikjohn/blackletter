@@ -11,10 +11,11 @@ globalThis.window = { PRONUNCIATIONS: {} };
 globalThis.document = { getElementById: () => null, addEventListener: () => {} };
 
 // Evaluate the data scripts in one scope so top-level consts are shared.
-const src = [read('depth.js'), read('drill.js'), read('gates.js'), read('ipa.js')].join('\n;\n');
+const src = [read('depth.js'), read('drill.js'), read('gates.js'), read('ipa.js'), read('doctrines.js')].join('\n;\n');
 const scope = new Function(`${src}
-  return { LEVELS, ETYM, CONFUSABLES, INFER_POOL, IPA, DEPTH: window.DEPTH, DRILL: window.DRILL_POOL };`)();
-const { LEVELS, ETYM, CONFUSABLES, INFER_POOL, IPA, DEPTH, DRILL } = scope;
+  return { LEVELS, ETYM, CONFUSABLES, INFER_POOL, IPA, DEPTH: window.DEPTH, DRILL: window.DRILL_POOL,
+           DOX: window.DOCTRINES, CASEBOOK: window.CASEBOOK };`)();
+const { LEVELS, ETYM, CONFUSABLES, INFER_POOL, IPA, DEPTH, DRILL, DOX, CASEBOOK } = scope;
 
 const errors = [];
 const check = (ok, msg) => { if (!ok) errors.push(msg); };
@@ -70,9 +71,51 @@ CONFUSABLES.forEach(p => {
 // IPA coverage for every word in every pool
 all.forEach(w => check(!!IPA[w], `${w}: missing IPA`));
 
+// ---- Casebook (doctrine layer) ----
+// The engine needs at least 4 options for a spot item and at least 3 foil
+// elements for an elements item, so every doctrine needs enough near neighbours.
+check(!!CASEBOOK && !!CASEBOOK.course && !!CASEBOOK.disclaimer, 'CASEBOOK metadata missing course or disclaimer');
+const doxIds = new Set(DOX.map(d => d.id));
+check(doxIds.size === DOX.length, 'duplicate doctrine ids');
+DOX.forEach(d => {
+  check(!!d.id && !!d.name && !!d.area, `${d.id || '(no id)'}: missing id/name/area`);
+  check(Array.isArray(d.elements) && d.elements.length >= 2, `${d.id}: needs at least 2 elements`);
+  check(!!d.effect, `${d.id}: missing effect`);
+  check(Array.isArray(d.triggers) && d.triggers.length > 0, `${d.id}: missing triggers`);
+  check(Array.isArray(d.snippets) && d.snippets.length >= 3, `${d.id}: needs at least 3 snippets`);
+  (d.snippets || []).forEach((s, i) => {
+    check(!!s.s && !!s.why, `${d.id}: snippet ${i} missing s/why`);
+    // a snippet naming its own doctrine gives the answer away
+    check(!s.s.toLowerCase().includes(d.name.toLowerCase()), `${d.id}: snippet ${i} contains the doctrine name`);
+  });
+  // Spotting items are drawn only from positive snippets — facts where the
+  // doctrine actually applies. A doctrine with fewer than two would serve the
+  // same item every time, so the pool has to carry a spare.
+  const pos = (d.snippets || []).filter(s => !s.neg);
+  check(pos.length >= 2, `${d.id}: only ${pos.length} positive snippet(s) — spotting needs 2+`);
+  (d.contrast || []).forEach(c => check(doxIds.has(c), `${d.id}: contrast "${c}" is not a doctrine id`));
+  (d.splits || []).forEach((s, i) => check(!!s.view && !!s.rule, `${d.id}: split ${i} missing view/rule`));
+  // enough distinct neighbouring elements to build a mixed list
+  const neighbours = [...(d.contrast || []).map(c => DOX.find(x => x.id === c)),
+                      ...DOX.filter(x => x.area === d.area && x.id !== d.id)].filter(Boolean);
+  const own = new Set(d.elements);
+  const foils = new Set(neighbours.flatMap(n => n.elements).filter(e => !own.has(e)));
+  check(foils.size >= 3, `${d.id}: only ${foils.size} distinct foil elements available (need 3)`);
+  check(neighbours.length >= 3, `${d.id}: only ${neighbours.length} neighbours for spot foils (need 3)`);
+  if (d.apply) {
+    check(!!d.apply.element && !!d.apply.facts, `${d.id}: apply missing element/facts`);
+    check(Array.isArray(d.apply.pro) && d.apply.pro.length >= 2, `${d.id}: apply needs 2+ pro points`);
+    check(Array.isArray(d.apply.con) && d.apply.con.length >= 2, `${d.id}: apply needs 2+ con points`);
+  }
+});
+check(DOX.some(d => d.apply), 'no doctrine carries an apply rubric — the application mode would be empty');
+
 if (errors.length) {
   console.error(`FAIL — ${errors.length} problem(s):`);
   errors.forEach(e => console.error('  · ' + e));
   process.exit(1);
 }
-console.log(`OK — 24 gates · ${gateWords.length} gate words · ${inferWords.length} infer · ${DRILL.length} drill · ${Object.keys(IPA).length} IPA · ${CONFUSABLES.length} confusables — all invariants hold`);
+const snippetCt = DOX.reduce((a, d) => a + d.snippets.length, 0);
+const elementCt = DOX.reduce((a, d) => a + d.elements.length, 0);
+console.log(`OK — 24 gates · ${gateWords.length} gate words · ${inferWords.length} infer · ${DRILL.length} drill · ${Object.keys(IPA).length} IPA · ${CONFUSABLES.length} confusables`);
+console.log(`OK — casebook: ${DOX.length} doctrines · ${elementCt} elements · ${snippetCt} snippets · ${DOX.filter(d => d.apply).length} apply rubrics — all invariants hold`);
