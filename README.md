@@ -12,9 +12,35 @@ A free vocabulary app that teaches difficult and obscure legal terminology — l
 
 All progress is stored locally in the browser (`localStorage`); there are no accounts and no tracking.
 
+## The Casebook
+
+A parallel track where the unit of learning is the **rule**, not the word — because
+1L exams award points per element, not per definition. Currently one course (Torts):
+52 doctrines with their elements, the fact-triggers that raise them, jurisdictional
+splits, and the leading case.
+
+It runs on the same spaced-repetition engine as the gates, and retrieval depth
+escalates with the Leitner box:
+
+| Box | Mode | What you do |
+|---|---|---|
+| 0 | **Spot the issue** | Read facts, name the doctrine they raise |
+| 1 | **Elements** | Pick the real elements out of a mixed list |
+| 2 | **Elements, cold** | Produce the rule from memory, self-scored |
+| 3 | **Application** | Argue one contested element both ways against a rubric |
+
+Boxes 2 and 3 are self-scored against an explicit rubric — there is no grader here,
+and scoring your own answer against the model is itself the exercise. A doctrine is
+promoted only when the mode drilled was at least as deep as the box it already sits
+in, so browsing the easy mode cannot walk a rule up to application depth.
+
+Snippets marked `neg:true` show facts where the doctrine *fails*. They never appear
+as spotting items; they surface on the reference card under "Where it fails."
+
 ## Development
 
-Static site, no build step. The app lives in `public/`; curriculum data is in `public/gates.js`, `depth.js`, `drill.js`, `ipa.js`.
+Static site, no build step. The app lives in `public/`; curriculum data is in
+`public/gates.js`, `depth.js`, `drill.js`, `ipa.js`, and `doctrines.js`.
 
 ```sh
 npx wrangler dev        # local preview
